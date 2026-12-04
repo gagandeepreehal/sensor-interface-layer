@@ -1,0 +1,8 @@
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(Threads)
+if(@SENSOR_INTERFACE_WITH_OUSTER@)
+    find_dependency(OusterSDK 0.15.0 EXACT CONFIG COMPONENTS Static)
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/SensorInterfaceTargets.cmake")
+check_required_components(SensorInterface)

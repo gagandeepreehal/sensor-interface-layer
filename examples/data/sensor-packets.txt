@@ -1,0 +1,5 @@
+# Synthetic MicroStrain MIP scaled accelerometer data (0.25, -0.5, 1.0 g)
+75 65 80 0E 0E 04 3E 80 00 00 BF 00 00 00 3F 80 00 00 B6 95
+
+# Synthetic Trimble GSOF WGS84 position page (0.5 rad, -0.25 rad, 12.3 m)
+02 00 40 1D 07 01 02 02 18 3F E0 00 00 00 00 00 00 BF D0 00 00 00 00 00 00 40 28 99 99 99 99 99 9A 2E 03

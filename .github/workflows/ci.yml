@@ -1,0 +1,35 @@
+name: Native C++
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  capture:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - run: cmake --install build --prefix "$RUNNER_TEMP/sensor-interface"
+      - run: '"$RUNNER_TEMP/sensor-interface/bin/sensor-interface-layer" --help'
+
+  recording:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install eCAL 6.1.1 and OpenCV
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/eclipse-ecal/ecal/releases/download/v6.1.1/ecal_6.1.1-jammy_amd64.deb \
+            --output /tmp/ecal.deb
+          sudo apt-get update
+          sudo apt-get install -y /tmp/ecal.deb libopencv-dev hdf5-tools libprotobuf-dev protobuf-compiler
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DSENSOR_INTERFACE_WITH_ECAL=ON -DSENSOR_INTERFACE_WITH_OPENCV=ON
+      - run: cmake --build build --parallel
+      - run: ctest --test-dir build --output-on-failure
+      - run: bash tests/record-camera.sh "$PWD/build/sensor-interface-layer"
